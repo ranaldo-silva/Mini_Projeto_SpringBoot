@@ -4,10 +4,8 @@ import com.exercicio.clientes.dto.ClienteRequestDTO;
 import com.exercicio.clientes.dto.ClienteResponseDTO;
 import com.exercicio.clientes.service.ClienteService;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
 @RestController
 @RequestMapping("/clientes")
 
@@ -25,5 +23,11 @@ public class ClienteController {
             ClienteRequestDTO request) {
         return
                 clienteService.criarCliente(request);
+    }
+
+    @GetMapping("/{id}")
+    public ClienteResponseDTO buscarPorId(@PathVariable Long id) {
+        return
+                clienteService.buscarPorId(id);
     }
 }

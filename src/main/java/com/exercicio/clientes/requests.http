@@ -1,9 +1,15 @@
-### Criar cliente
-POST http://localhost:8080/clientes
-Content-Type: application/json
+#### Criar cliente
+#POST http://localhost:8080/clientes
+#Content-Type: application/json
+#
+#{
+#  "nome": "Ronaldo",
+#  "email": "ronaldo@gmail.com.br",
+#  "idade": 34
+#}
 
-{
-  "nome": "Pedro",
-  "email": "ronaldo@gmail.com",
-  "idade": 32
-}
+
+
+GET http://localhost:8080/clientes/1
+
+#GET http://localhost:8080/clientes/999

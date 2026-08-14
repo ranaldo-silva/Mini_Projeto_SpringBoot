@@ -16,4 +16,13 @@ public class GlobalExceptionHandler {
                 .body(exception.getMessage());
     }
 
+    @ExceptionHandler(ClienteNotFoundException.class)
+    public ResponseEntity<String> handleClienteNotFound(
+            ClienteNotFoundException exception) {
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(exception.getMessage());
+    }
+
 }
